@@ -58,3 +58,16 @@ byte[] password = BitHelpers.CreateSecurePassword("Hello", 32);
 //or
 byte[] password = BitHelpers.CreateSecurePassword("Hello", 32, 15000);
 ```
+
+### Convert To Binary
+There are many methods to use to perform binary conversion. You can convert string, char, short, int, long to binary but when you use number in string format "20" it'll be converted to UTF-8 encoding string format ("110010 110000"). And when you convert number in short/int/long it'll use natural conversion. Ex: 20 will be converted to 10100 not "110010 110000".
+```csharp
+string stringInBin = BitHelpers.ConvertToBinary("hello20"); 
+//result: 1101000 1100101 1101100 1101100 1101111 110010 110000
+string charInBin = BitHelpers.ConvertToBinary('a');
+//result: 1100001
+string numberInBin = BitHelpers.ConvertToBinary(20);
+//result: 10100 - you can use short/int/long datatype
+```
+
+
