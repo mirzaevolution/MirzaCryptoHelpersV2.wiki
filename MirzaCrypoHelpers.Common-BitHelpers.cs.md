@@ -1,0 +1,60 @@
+# MirzaCrypoHelpers.Common/BitHelpers.cs
+
+Under **MirzaCryptoHelpers.Common** namespace, there is one static class called BitHelpers that contains all conversion related operations. 
+
+Add namespace first.
+```csharp
+using MirzaCryptoHelpers.Common;
+```
+###  Generate Random Numbers
+To generate random numbers, you must pass in the length of bytes to GenerateRandomNumbers method.
+If length is less than or equal to 0 InvalidOperationException will be thrown.
+```csharp
+byte[] bytes = BitHelpers.GenerateRandomNumbers(10);
+//result: byte[10] { 139, 145, 165, 96, 238, 172, 120, 191, 109, 46 }
+```
+
+### Convert String To Bytes
+To convert a given length of string to bytes, simply pass in the string to ConvertStringToBytes method.
+If string is null/empty, ArgumentNullException will be thrown.
+```csharp
+string name = "Mirza Ghulam Rasyid";
+byte[] nameInBytes = BitHelpers.ConvertStringToBytes(name);
+//result: byte[19] { 77, 105, 114, 122, 97, 32, 71, 104, 117, 108, 97, 109, 32, 82, 97, 115, 121, 105, 100 }
+```
+
+### Convert Bytes To String
+If you have done String To Bytes conversion and want to convert it back, call ConvertBytesToString method and pass in the bytes value. Null/empty parameter will throw ArgumentNullException.
+```csharp
+string nameInString = BitHelpers.ConvertBytesToString(nameInBytes); //see code above..
+//result: Mirza Ghulam Rasyid
+```
+
+### Convert To Base64 String
+To convert to base64 string format, simply call ConvertToBase64String method and pass in value in bytes.
+If you pass in null/empty value, ArgumentNullException will be thrown.
+```csharp
+//from the code above, we still have variable nameInBytes that holds data of name variable in bytes.
+string base64String = BitHelpers.ConvertToBase64String(nameInBytes);
+//result: Brp2DcoSdPV/x7p9CXW7CQ==
+```
+
+### Convert From Base64 String to Normal String
+After you've converted your string to base64 string, you can convert it back to original by calling ConvertFromBase64String method and pass in valid paramater. 
+If you pass in null/empty parameter, ArgumentNullException will be thrown. 
+If you pass in invalid data, conversion will fail and null will be returned.
+```csharp
+byte[] fromBase64String = BitHelpers.ConvertFromBase64String("Brp2DcoSdPV/x7p9CXW7CQ==");
+//result: byte[16] { 6, 186, 118, 13, 202, 18, 116, 245, 127, 199, 186, 125, 9, 117, 187, 9 }
+//you can call ConvertBytesToString to get the normal string..
+```
+
+### Create Secure Password From Pre-existing Input
+When you want to encrypt/decrypt data, this method will be used to convert your input using Password Based Key Derivation Function (PBKDF) RFC2898. You can call CreateSecurePassword and pass in input string, size (default is 16) and iteration (default is 10,000).
+```csharp
+byte[] password = BitHelpers.CreateSecurePassword("Hello");
+//or
+byte[] password = BitHelpers.CreateSecurePassword("Hello", 32);
+//or
+byte[] password = BitHelpers.CreateSecurePassword("Hello", 32, 15000);
+```
