@@ -85,4 +85,4 @@ BitHelpers.ConvertFromBinary(stringInBin, out fromBin);
 ```
 
 ### Convert To/From Octal and Hexadecimal
-Basically these methods and their overloaded version work just the same as **Convert To/From Binary**. One thing to note, if you convert short/int/long to binary/octal/hexadecimal you will get the exact calculation not the UTF-8 encoding value.
+Basically these methods and their overloaded versions work just the same as **Convert To/From Binary**. One thing to note, if you convert short/int/long to binary/octal/hexadecimal you will get the exact calculation not the UTF-8 encoding value.
