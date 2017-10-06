@@ -28,16 +28,16 @@ SessionKeys sessionKeys = new RSACrypto().GenerateKeys(4096);
 ### Encrypt Data
 ```csharp
 byte[] dataInBytes = BitHelpers.ConvertStringToBytes("I am a key to encrypt!");
-byte[] cipherBytes = new RSACrypto(dataInBytes, sessionKeys.PublicKeyXml);
+byte[] cipherBytes = new RSACrypto.Encrypt(dataInBytes, sessionKeys.PublicKeyXml);
 //or 
-byte[] cipherBytes = new RSACrypto(dataInBytes, sessionKeys.PublicKeyXml, 4096); 
+byte[] cipherBytes = new RSACrypto.Encrypt(dataInBytes, sessionKeys.PublicKeyXml, 4096); 
 ```
 
 ### Decrypt Data
 ```csharp
-byte[] plainBytes = new RSACrypto(cipherBytes, sessionKeys.PrivateKeyXml);
+byte[] plainBytes = new RSACrypto.Decrypt(cipherBytes, sessionKeys.PrivateKeyXml);
 //or
-byte[] plainBytes = new RSACrypto(cipherBytes, sessionKeys.PrivateKeyXml, 4096);
+byte[] plainBytes = new RSACrypto.Decrypt(cipherBytes, sessionKeys.PrivateKeyXml, 4096);
 ```
 
 Any operation mentioned above will return null if there's an exception in generating session keys, encryption and decryption.
