@@ -4,7 +4,7 @@ This namespace contains wrappers for hash algorithms that have same signatures. 
 
 Samples in this wiki will use SHA256Crypto class as all core classes have same signatures.
 
-Add namespace first.
+Add namespaces first.
 ```csharp
 using MirzaCryptoHelpers.Hashings;
 using MirzaCryptoHelpers.Common; //for BitHelpers class
