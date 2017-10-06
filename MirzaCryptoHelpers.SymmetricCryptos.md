@@ -1,6 +1,6 @@
 # MirzaCryptoHelpers.SymmetricCryptos Namespace
 
-This namespace contains a few wrappers for symmetric cryptography operations. All core classes here implement **ISymmetricCrypto ** interface that only provides two basic methods: 
+This namespace contains a few wrappers for symmetric cryptography operations. All core classes here implement **ISymmetricCrypto** interface that only provides two basic methods: 
 ```csharp
 byte[] Encrypt(byte[] data, string password);
 byte[] Decrypt(byte[] data, string password);
