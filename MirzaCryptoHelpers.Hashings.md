@@ -7,6 +7,7 @@ Samples in this wiki will use SHA256Crypto class as all core classes have same s
 Add namespace first.
 ```csharp
 using MirzaCryptoHelpers.Hashings;
+using MirzaCryptoHelpers.Common; //for BitHelpers class
 ```
 
 ### Hash Value From String Input And Return Byte[]
