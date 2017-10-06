@@ -1,6 +1,6 @@
 # MirzaCryptoHelpers.Extensions Namespace
 
-This namespace contains every implementation from **MirzaCryptoHelpers.Common** namespace that is being turned to extension methods. There are Five classes for 5 datatypes: string, char, short, int, long. And the methods work just the same as you find in **MirzaCryptoHelpers.Common** namespace. And if conversion fails, it'll return null/empty.
+This namespace contains many implementations from **MirzaCryptoHelpers.Common** namespace that is being turned to extension methods. There are Five classes for 5 datatypes: string, char, short, int, long. And the methods work just the same as you find in **MirzaCryptoHelpers.Common** namespace. And if conversion fails, it'll return null/empty.
 
 Add namespace first
 ```csharp
