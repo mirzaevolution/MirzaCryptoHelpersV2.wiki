@@ -76,12 +76,14 @@ string numberInBin = BitHelpers.ConvertToBinary(20);
 ```
 
 ### Convert From Binary
-After you've converted string/char/short/int/long datatype to binary, you can convert it back using BitHelpers.ConvertFromBinary methods which can accept parameter in binary string and out parameter for array of long or string. If you pass invalid binary string, null/empty value will be returned. 
+After you've converted string/char/short/int/long datatype to binary, you can convert it back using BitHelpers.ConvertFromBinary methods which can accept parameter in binary string and out parameter for array of long or string. If you pass invalid binary string, null/empty value will be returned to out parameter and it will return false. 
 This sample converts stringInBin from previous sample to original value. 
 ```csharp
 string fromBin = "";
-BitHelpers.ConvertFromBinary(stringInBin, out fromBin);
-//result: hello20
+bool success = BitHelpers.ConvertFromBinary(stringInBin, out fromBin);
+//result: 
+//success -> true
+//fromBin -> "hello20"
 ```
 
 ### Convert To/From Octal and Hexadecimal
