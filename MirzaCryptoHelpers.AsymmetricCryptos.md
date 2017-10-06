@@ -11,6 +11,7 @@ Where **SessionKeys** itself is a class that has two properties for storing publ
 public string PublicKeyXml { get; set; }
 public string PrivateKeyXml { get; set; }
 ```
+You can also use **AsymmetricCrypto** class that one of its constructors receive **IAsymmetricCrypto** interface that can be used for dependency injection.
 
 Add namespaces first
 ```csharp
