@@ -57,6 +57,11 @@ byte[] password = BitHelpers.CreateSecurePassword("Hello");
 byte[] password = BitHelpers.CreateSecurePassword("Hello", 32);
 //or
 byte[] password = BitHelpers.CreateSecurePassword("Hello", 32, 15000);
+//you can also pass hash algorithm that implements IHash interface
+//reside in MirzaCryptoHelpers.Hashings
+//BitHelpers.CreateSecurePassword("Hello",new SHA512Crypto())
+//or if you want to add more iteration
+//BitHelpers.CreateSecurePassword("Hello",new SHA512Crypto(),15000)
 ```
 
 ### Convert To Binary
@@ -67,7 +72,17 @@ string stringInBin = BitHelpers.ConvertToBinary("hello20");
 string charInBin = BitHelpers.ConvertToBinary('a');
 //result: 1100001
 string numberInBin = BitHelpers.ConvertToBinary(20);
-//result: 10100 - you can use short/int/long datatype
+//result: 10100 - you can use short/int/long datatype too!
 ```
 
+### Convert From Binary
+After you've converted string/char/short/int/long datatype to binary, you can convert it back using BitHelpers.ConvertFromBinary methods which can accept parameter in binary string and out parameter for array of long or string. If you pass invalid binary string, null/empty value will be returned. 
+This sample converts stringInBin from previous sample to original value. 
+```csharp
+string fromBin = "";
+BitHelpers.ConvertFromBinary(stringInBin, out fromBin);
+//result: hello20
+```
 
+### Convert To/From Octal and Hexadecimal
+Basically these methods and their overloaded version work just the same as **Convert To/From Binary**. One thing to note, if you convert short/int/long to binary/octal/hexadecimal you will get the exact calculation not the UTF-8 encoding value.
