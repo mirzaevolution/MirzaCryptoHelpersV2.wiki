@@ -25,7 +25,7 @@ using MirzaCryptoHelpers.Extensions;
 ```
 
 ### ToOctal And FromOctal
-``csharp
+```csharp
 "hello".ToOctal(); //return 150 145 154 154 157
 "150 145 154 154 157".FromOctal() //return hello
 ```
