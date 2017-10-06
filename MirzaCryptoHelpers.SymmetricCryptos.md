@@ -9,9 +9,10 @@ You can provide your own implementation for encryption/decryption process from t
 
 Samples in this wiki will use AESCrypto class as all core classes have same signatures.
 
-Add namespace first
+Add namespaces first
 ```csharp
 using MirzaCryptoHelpers.SymmetricCryptos;
+using MirzaCryptoHelpers.Common; //for BitHelpers class
 ```
 
 ### Encrypt & Decrypt Data With Default IV
