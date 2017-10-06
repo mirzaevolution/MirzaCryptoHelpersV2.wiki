@@ -1,4 +1,4 @@
-# MirzaCrypoHelpers.Hashings Namespace
+# MirzaCryptoHelpers.Hashings Namespace
 
 This namespace contains wrappers for hash algorithms that have same signatures. All core classes implement **IHashCrypto** interface so that it can be used for dependency injection together with general class **HashCrypto** that its constructor accepts any implementation of **IHashCrypto** interface. By default, **HashCrypto** class uses **SHA256Crypto** class if no parameter being passed. One thing to note, if there's some failure during hashing, null/empty value will be returned.
 
